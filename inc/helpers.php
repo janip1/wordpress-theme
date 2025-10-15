@@ -236,3 +236,70 @@ function mindtree_truncate_text($text, $length = 100, $more = '...') {
 
 	return $text . $more;
 }
+
+/**
+ * Render a Latte template
+ *
+ * @param string $template Template name (without .latte extension)
+ * @param array $params Parameters to pass to the template
+ * @param bool $return Whether to return the output or echo it
+ * @return string|void
+ */
+function latte_render($template, $params = [], $return = false) {
+	return \MindTree\Templating\LatteEngine::get_instance()->render($template, $params, $return);
+}
+
+/**
+ * Get Latte engine instance
+ *
+ * @return \MindTree\Templating\LatteEngine
+ */
+function get_latte() {
+	return \MindTree\Templating\LatteEngine::get_instance();
+}
+
+/**
+ * Clear Latte cache
+ *
+ * @return bool
+ */
+function latte_clear_cache() {
+	return \MindTree\Templating\LatteEngine::get_instance()->clear_cache();
+}
+
+/**
+ * Override WordPress get_header to support Latte templates
+ *
+ * @param string $name Optional. Name of the specific header file.
+ * @param array $args Optional. Additional arguments passed to the header template.
+ * @return void
+ */
+function latte_get_header($name = null, $args = []) {
+	$template = $name ? "header-{$name}" : 'header';
+	latte_render($template, $args);
+}
+
+/**
+ * Override WordPress get_footer to support Latte templates
+ *
+ * @param string $name Optional. Name of the specific footer file.
+ * @param array $args Optional. Additional arguments passed to the footer template.
+ * @return void
+ */
+function latte_get_footer($name = null, $args = []) {
+	$template = $name ? "footer-{$name}" : 'footer';
+	latte_render($template, $args);
+}
+
+/**
+ * Override WordPress get_template_part to support Latte templates
+ *
+ * @param string $slug The slug name for the generic template.
+ * @param string $name Optional. The name of the specialized template.
+ * @param array $args Optional. Additional arguments passed to the template.
+ * @return void
+ */
+function latte_get_template_part($slug, $name = null, $args = []) {
+	$template = $name ? "{$slug}-{$name}" : $slug;
+	latte_render($template, $args);
+}

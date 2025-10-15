@@ -58,6 +58,9 @@ class Theme {
 		// Security enhancements
 		Security::get_instance();
 
+		// Latte templating engine
+		Templating\LatteEngine::get_instance();
+
 		// ACF integration
 		if (class_exists('ACF')) {
 			ACF\ACFManager::get_instance();

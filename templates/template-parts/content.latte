@@ -1,0 +1,76 @@
+{**
+ * Template part for displaying posts
+ *
+ * @package MindTree
+ *}
+
+<article id="post-{php the_ID()}" {php post_class()}>
+	<header class="entry-header">
+		{if is_singular()}
+			<h1 class="entry-title">{php the_title()}</h1>
+		{else}
+			<h2 class="entry-title">
+				<a href="{the_permalink()}" rel="bookmark">{php the_title()}</a>
+			</h2>
+		{/if}
+
+		{if 'post' === get_post_type()}
+			<div class="entry-meta">
+				<span class="posted-on">
+					{php printf(
+						esc_html__('Posted on %s', 'mindtree'),
+						'<time class="entry-date published" datetime="' . esc_attr(get_the_date('c')) . '">' . esc_html(get_the_date()) . '</time>'
+					)}
+				</span>
+				<span class="byline">
+					{php printf(
+						esc_html__('by %s', 'mindtree'),
+						'<span class="author vcard"><a class="url fn n" href="' . esc_url(get_author_posts_url(get_the_author_meta('ID'))) . '">' . esc_html(get_the_author()) . '</a></span>'
+					)}
+				</span>
+			</div><!-- .entry-meta -->
+		{/if}
+	</header><!-- .entry-header -->
+
+	{if has_post_thumbnail() && !is_singular()}
+		<div class="post-thumbnail">
+			<a href="{the_permalink()}" aria-hidden="true" tabindex="-1">
+				{php the_post_thumbnail('medium')}
+			</a>
+		</div>
+	{/if}
+
+	<div class="entry-content">
+		{if is_singular()}
+			{php the_content()}
+		{else}
+			{php the_excerpt()}
+			<a href="{the_permalink()}" class="read-more">
+				{__('Read More', 'mindtree')} <span class="screen-reader-text">{php the_title()}</span>
+			</a>
+		{/if}
+	</div><!-- .entry-content -->
+
+	<footer class="entry-footer">
+		{if !is_singular() && 'post' === get_post_type()}
+			<div class="entry-footer-meta">
+				{if get_the_category_list()}
+					<span class="cat-links">
+						{php printf(
+							esc_html__('Categories: %s', 'mindtree'),
+							get_the_category_list(', ')
+						)}
+					</span>
+				{/if}
+				{if get_the_tag_list()}
+					<span class="tags-links">
+						{php printf(
+							esc_html__('Tags: %s', 'mindtree'),
+							get_the_tag_list('', ', ')
+						)}
+					</span>
+				{/if}
+			</div>
+		{/if}
+	</footer><!-- .entry-footer -->
+</article><!-- #post-{php the_ID()} -->
