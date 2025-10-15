@@ -61,6 +61,17 @@ class LatteEngine {
 	 * Initialize Latte engine with WordPress-specific settings
 	 */
 	private function __construct() {
+		// Check if Latte is available
+		if (!class_exists('Latte\Engine')) {
+			add_action('admin_notices', function() {
+				echo '<div class="notice notice-error"><p>';
+				echo '<strong>Latte Templating Engine Error:</strong> Latte library is not installed. ';
+				echo 'Please run <code>composer install</code> in the theme directory.';
+				echo '</p></div>';
+			});
+			return;
+		}
+
 		$this->setup_directories();
 		$this->init_latte();
 		$this->register_functions();
@@ -129,11 +140,22 @@ class LatteEngine {
 		$this->latte->addFunction('the_post', 'the_post');
 		$this->latte->addFunction('wp_reset_postdata', 'wp_reset_postdata');
 
-		// Translation functions
-		$this->latte->addFunction('__', '__');
-		$this->latte->addFunction('_e', '_e');
-		$this->latte->addFunction('esc_html__', 'esc_html__');
-		$this->latte->addFunction('esc_html_e', 'esc_html_e');
+		// Translation functions (wrapped because Latte doesn't allow __ as function name)
+		$this->latte->addFunction('translate', function($text, $domain = 'default') {
+			return __($text, $domain);
+		});
+		$this->latte->addFunction('translate_e', function($text, $domain = 'default') {
+			_e($text, $domain);
+		});
+		$this->latte->addFunction('esc_html_translate', function($text, $domain = 'default') {
+			return esc_html__($text, $domain);
+		});
+		$this->latte->addFunction('esc_html_translate_e', function($text, $domain = 'default') {
+			esc_html_e($text, $domain);
+		});
+		$this->latte->addFunction('esc_attr_translate', function($text, $domain = 'default') {
+			return esc_attr__($text, $domain);
+		});
 
 		// URL functions
 		$this->latte->addFunction('home_url', 'home_url');
@@ -190,6 +212,29 @@ class LatteEngine {
 	 * @return string|void
 	 */
 	public function render($template, $params = [], $return = false) {
+		// Check if Latte is initialized
+		if (!$this->latte) {
+			// Fallback to PHP template
+			$php_template = str_replace('.latte', '.php', $template);
+			$php_path = get_template_directory() . '/' . $php_template;
+
+			if (file_exists($php_path)) {
+				if ($return) {
+					ob_start();
+					load_template($php_path, false, $params);
+					return ob_get_clean();
+				} else {
+					load_template($php_path, false, $params);
+					return;
+				}
+			}
+
+			if (WP_DEBUG) {
+				wp_die('Latte templating engine is not available. Please run <code>composer install</code> in the theme directory.');
+			}
+			return $return ? '' : null;
+		}
+
 		// Add .latte extension if not present
 		if (substr($template, -6) !== '.latte') {
 			$template .= '.latte';
@@ -217,7 +262,7 @@ class LatteEngine {
 
 			// Template not found
 			if (WP_DEBUG) {
-				trigger_error("Template not found: {$template}", E_USER_WARNING);
+				trigger_error("Template not found: " . $template, E_USER_WARNING);
 			}
 			return $return ? '' : null;
 		}

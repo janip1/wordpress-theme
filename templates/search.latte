@@ -1,0 +1,140 @@
+{**
+ * The template for displaying search results pages
+ *
+ * @package MindTree
+ *}
+
+{include 'header.latte'}
+
+<main id="main" class="site-main">
+	<div class="content-wrapper">
+		<div class="container">
+
+			{if have_posts()}
+
+				<header class="page-header">
+					<h1 class="page-title">
+						{php printf(
+							esc_html__('Search Results for: %s', 'mindtree'),
+							'<span>' . get_search_query() . '</span>'
+						)}
+					</h1>
+
+					<div class="search-results-count">
+						{php global $wp_query}
+						{php printf(
+							esc_html(_n('%s result found', '%s results found', $wp_query->found_posts, 'mindtree')),
+							'<strong>' . number_format_i18n($wp_query->found_posts) . '</strong>'
+						)}
+					</div>
+
+					{* Show search form again for refinement *}
+					<div class="search-refine">
+						{php get_search_form()}
+					</div>
+				</header><!-- .page-header -->
+
+				<div class="search-results">
+					{while have_posts()}
+						{php the_post()}
+
+						<article id="post-{php the_ID()}" {php post_class('search-result-item')}>
+
+							{if has_post_thumbnail()}
+								<div class="search-result-thumbnail">
+									<a href="{the_permalink()}">
+										{php the_post_thumbnail('thumbnail')}
+									</a>
+								</div>
+							{/if}
+
+							<div class="search-result-content">
+								<header class="entry-header">
+									<h2 class="entry-title">
+										<a href="{the_permalink()}">
+											{php the_title()}
+										</a>
+									</h2>
+
+									<div class="entry-meta">
+										<span class="post-type">
+											{php echo esc_html(get_post_type_object(get_post_type())->labels->singular_name)}
+										</span>
+										<span class="post-date">
+											{php echo get_the_date()}
+										</span>
+									</div>
+								</header><!-- .entry-header -->
+
+								<div class="entry-summary">
+									{php the_excerpt()}
+								</div><!-- .entry-summary -->
+
+								<a href="{the_permalink()}" class="read-more">
+									{translate('Read More', 'mindtree')}
+									<span class="screen-reader-text"> {php echo esc_html(get_the_title())}</span>
+								</a>
+							</div><!-- .search-result-content -->
+
+						</article><!-- .search-result-item -->
+
+					{/while}
+				</div><!-- .search-results -->
+
+				{* Pagination *}
+				{php the_posts_pagination([
+					'mid_size'  => 2,
+					'prev_text' => __('&laquo; Previous', 'mindtree'),
+					'next_text' => __('Next &raquo;', 'mindtree'),
+				])}
+
+			{else}
+
+				<div class="no-results not-found">
+					<header class="page-header">
+						<h1 class="page-title">{translate('Nothing Found', 'mindtree')}</h1>
+					</header><!-- .page-header -->
+
+					<div class="page-content">
+						<p>{translate('Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'mindtree')}</p>
+
+						{php get_search_form()}
+
+						<div class="search-suggestions">
+							<h2>{translate('Search Suggestions:', 'mindtree')}</h2>
+							<ul>
+								<li>{translate('Check your spelling', 'mindtree')}</li>
+								<li>{translate('Try more general keywords', 'mindtree')}</li>
+								<li>{translate('Try different keywords', 'mindtree')}</li>
+								<li>{translate('Try fewer keywords', 'mindtree')}</li>
+							</ul>
+						</div>
+
+						{* Show recent posts as suggestions *}
+						{var $recent_posts = wp_get_recent_posts(['numberposts' => 5, 'post_status' => 'publish'])}
+						{if $recent_posts}
+							<div class="recent-posts-suggestions">
+								<h2>{translate('Recent Posts:', 'mindtree')}</h2>
+								<ul>
+									{foreach $recent_posts as $post}
+										<li>
+											<a href="{php echo get_permalink($post['ID'])}">
+												{$post['post_title']}
+											</a>
+										</li>
+									{/foreach}
+								</ul>
+							</div>
+							{php wp_reset_postdata()}
+						{/if}
+					</div><!-- .page-content -->
+				</div><!-- .no-results -->
+
+			{/if}
+
+		</div><!-- .container -->
+	</div><!-- .content-wrapper -->
+</main><!-- #main -->
+
+{php get_sidebar()}
+{include 'footer.latte'}

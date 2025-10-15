@@ -17,6 +17,11 @@ define('THEME_URI', get_template_directory_uri());
 define('THEME_INC', THEME_DIR . '/inc');
 define('THEME_CLASSES', THEME_INC . '/Classes');
 
+// Load Composer autoloader
+if (file_exists(THEME_DIR . '/vendor/autoload.php')) {
+	require_once THEME_DIR . '/vendor/autoload.php';
+}
+
 /**
  * PSR-4 Autoloader
  * Automatically loads classes from the inc/Classes directory

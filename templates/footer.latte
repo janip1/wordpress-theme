@@ -22,11 +22,11 @@
 						{$copyright_text|noescape}
 					{else}
 						<p>
-							&copy; {php echo date('Y')}
+							&copy; {=date('Y')}
 							<a href="{home_url('/')}">
 								{php bloginfo('name')}
 							</a>
-							{__('All rights reserved.', 'mindtree')}
+							{translate('All rights reserved.', 'mindtree')}
 						</p>
 					{/if}
 				</div><!-- .footer-copyright -->
