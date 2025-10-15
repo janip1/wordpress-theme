@@ -1,86 +1,202 @@
-# WordPress OOP Theme with ACF Integration
+# MindTree WordPress Theme
 
-A modern, object-oriented WordPress theme featuring Advanced Custom Fields integration, flexible content blocks, and a powerful field group generator.
+A modern, high-performance WordPress theme built with cutting-edge technologies including Nette Latte templating, Tracy debugger, Vite asset compilation, and comprehensive ACF integration.
 
-## Features
+## ✨ Key Features
 
-✨ **Object-Oriented Architecture** - PSR-4 autoloading, interfaces, and singleton patterns  
-🎨 **ACF Flexible Content** - Build pages with reusable content blocks  
-🔧 **Field Group Generator** - Fluent interface for creating ACF fields programmatically  
-📦 **Modular Post Types** - Interface-based custom post types with automatic registration  
-🎯 **Clean Code** - WordPress coding standards, type hints, and comprehensive documentation  
-♿ **Accessibility Ready** - ARIA labels, keyboard navigation, and screen reader support  
-🌐 **Translation Ready** - i18n ready with proper text domain  
-📱 **Responsive Design** - Mobile-first CSS with modern layouts
+- 🎨 **Nette Latte Templating** - Modern template engine with automatic caching for better performance
+- 🐛 **Tracy Debugger** - Advanced debugging with WordPress-specific panels (queries, hooks, templates)
+- ⚡ **Vite Asset Compilation** - Lightning-fast development with hot module replacement
+- 🎯 **ACF Integration** - Flexible content blocks and programmatic field generation
+- 🔒 **Security Hardened** - Built-in security enhancements and best practices
+- 📦 **Object-Oriented Architecture** - PSR-4 autoloading with singleton patterns
+- ♿ **Accessibility Ready** - WCAG compliant with ARIA labels
+- 🌐 **Translation Ready** - i18n ready with proper text domain
+- 📱 **Responsive Design** - Mobile-first CSS approach
 
-## Requirements
-
-- WordPress 6.0+
-- PHP 7.4+
-- Advanced Custom Fields PRO (or Free version)
-
-## Quick Start
-
-### 1. Installation
+## 🚀 Quick Start
 
 ```bash
-# Navigate to your WordPress themes directory
-cd wp-content/themes/
+# 1. Install PHP dependencies
+composer install
 
-# Clone or download this theme
-# Rename the folder to your theme name
+# 2. Install Node dependencies
+npm install
 
-# Or upload via WordPress admin
-# Appearance → Themes → Add New → Upload Theme
+# 3. Start development server
+npm run dev
+
+# 4. Build for production
+npm run build
 ```
 
-### 2. Activate Theme
+**Important:** After activation, go to **Settings → Permalinks** and click **Save Changes** to flush rewrite rules.
 
-Go to **Appearance → Themes** and activate your theme.
+For detailed setup instructions, see the **[Quick Start Guide](docs/QUICK-START.md)**.
 
-### 3. Install ACF Plugin
+## 📋 Requirements
 
-Install and activate **Advanced Custom Fields** from WordPress.org or upload ACF PRO.
+- **WordPress:** 5.9 or higher
+- **PHP:** 7.4 or higher
+- **Node.js:** 16 or higher
+- **Composer:** 2.0 or higher
+- **ACF Plugin:** Advanced Custom Fields (Free or PRO)
 
-### 4. Flush Permalinks
+## 📚 Documentation
 
-Go to **Settings → Permalinks** and click **Save Changes** (important for custom post types).
+### Getting Started
+- **[Quick Start Guide](docs/QUICK-START.md)** - Get up and running in minutes
+- **[Theme Setup Guide](docs/THEME-SETUP-GUIDE.md)** - Comprehensive setup and configuration
+- **[Deployment Guide](docs/DEPLOYMENT.md)** - Production deployment checklist
 
-## Project Structure
+### Core Features
+- **[Latte Templating Integration](docs/LATTE-INTEGRATION.md)** - Using Latte templates in WordPress
+- **[Latte Translation Functions](docs/LATTE-TRANSLATION-FUNCTIONS.md)** - WordPress i18n in Latte templates
+- **[Tracy Debugger Guide](docs/TRACY-DEBUGGER.md)** - Advanced debugging and performance monitoring
+- **[Vite Setup](docs/VITE-SETUP.md)** - Asset compilation and development workflow
+
+### Development Reference
+- **[ACF Field Generator Guide](docs/FIELD-GENERATOR-GUIDE.md)** - Programmatic field creation
+- **[File Index](docs/FILE-INDEX.md)** - Theme file structure reference
+- **[Implementation Summary](docs/IMPLEMENTATION-SUMMARY.md)** - Architecture overview
+
+## 🗂️ Directory Structure
 
 ```
-your-theme/
-├── functions.php              # Theme bootstrap & autoloader
-├── style.css                  # Main stylesheet
-├── inc/
-│   ├── Classes/              # All OOP classes (PSR-4 autoloaded)
-│   │   ├── Theme.php         # Main orchestrator
-│   │   ├── ACF/              # ACF-related classes
-│   │   │   ├── ACFManager.php
-│   │   │   ├── FieldGroupGenerator.php
-│   │   │   ├── FlexibleContentLayouts.php
-│   │   │   └── Helpers.php
-│   │   ├── Interfaces/
-│   │   │   └── PostTypeInterface.php
-│   │   ├── PostTypes/        # Custom post types
-│   │   └── ...
-│   └── helpers.php           # Global helper functions
-├── template-parts/
-│   ├── blocks/               # ACF flexible content blocks
-│   └── content-*.php
-└── assets/
-    ├── css/
-    ├── js/
-    └── images/
+theme-dev/
+├── assets/                  # Source assets (processed by Vite)
+│   ├── css/                # Stylesheets (SCSS)
+│   ├── js/                 # JavaScript files
+│   └── images/             # Images and media
+├── dist/                   # Compiled assets (auto-generated)
+├── docs/                   # Documentation files
+├── inc/                    # PHP includes
+│   ├── Classes/            # Theme classes (PSR-4 autoloaded)
+│   │   ├── ACF/           # ACF integration
+│   │   ├── Debug/         # Tracy debugger integration
+│   │   ├── PostTypes/     # Custom post types
+│   │   ├── Security/      # Security features
+│   │   ├── Taxonomies/    # Custom taxonomies
+│   │   ├── Templating/    # Latte engine wrapper
+│   │   ├── Widgets/       # Custom widgets
+│   │   ├── Assets.php     # Asset management
+│   │   ├── Setup.php      # Theme setup
+│   │   └── Theme.php      # Main orchestrator
+│   └── helpers.php         # Global helper functions
+├── templates/              # Latte template files
+│   └── template-parts/     # Template partials and blocks
+├── vendor/                 # Composer dependencies (auto-generated)
+├── node_modules/           # NPM dependencies (auto-generated)
+├── acf-json/              # ACF field group JSON files
+├── composer.json           # PHP dependencies
+├── package.json            # Node dependencies
+├── vite.config.js          # Vite configuration
+├── functions.php           # Theme initialization
+└── style.css              # Theme metadata
 ```
 
-## Documentation
+## 🛠️ Development Commands
 
-📚 **[Complete Setup Guide](THEME-SETUP-GUIDE.md)** - Full theme documentation  
-🔧 **[Field Generator Guide](FIELD-GENERATOR-GUIDE.md)** - ACF Field Group Generator reference  
-📝 **[Implementation Summary](IMPLEMENTATION-SUMMARY.md)** - Architecture overview
+```bash
+# Development
+npm run dev          # Start Vite dev server with HMR
+npm run build        # Build production assets
+npm run preview      # Preview production build
 
-## Creating Custom Post Types
+# Dependencies
+composer install     # Install PHP packages
+composer update      # Update PHP packages
+npm install          # Install Node packages
+```
+
+## 💡 Helper Functions
+
+### Latte Templating
+
+```php
+// Render a Latte template
+latte_render('template-name', ['param' => 'value']);
+
+// Template hierarchy functions
+latte_get_header();              // Renders templates/header.latte
+latte_get_footer();              // Renders templates/footer.latte
+latte_get_template_part('slug', 'name', $args);
+
+// Get Latte engine instance
+$latte = get_latte();
+
+// Clear Latte template cache
+latte_clear_cache();
+```
+
+### Tracy Debugging
+
+```php
+// Dump variable (beautiful formatting)
+td($post);
+td($data, true);  // Return instead of output
+
+// Dump to debug bar
+tbd($user, 'Current User');
+tbd($query_vars, 'Query Vars');
+
+// Log messages
+tlog('User logged in');
+tlog('Critical error', 'error');
+
+// Performance timing
+ttimer('operation');
+// ... do something
+$elapsed = ttimer('operation');
+```
+
+### ACF Helpers
+
+```php
+// Get field with fallback
+$value = mindtree_get_field('field_name', get_the_ID(), 'Default');
+
+// Get option field
+$footer_text = mindtree_get_option('footer_text', '© 2025');
+
+// Get image
+echo mindtree_get_image('product_image', get_the_ID(), 'medium');
+
+// Get image URL
+$url = mindtree_get_image_url('hero_bg', get_the_ID(), 'full');
+
+// Render flexible content
+mindtree_render_flexible_content('content_layout');
+```
+
+## ⚙️ Configuration
+
+### WordPress Constants (wp-config.php)
+
+#### Development Environment
+```php
+define('WP_DEBUG', true);
+define('WP_DEBUG_DISPLAY', true);
+define('WP_DEBUG_LOG', true);
+define('SAVEQUERIES', true);        // Enable query tracking for Tracy
+define('SCRIPT_DEBUG', true);
+```
+
+#### Production Environment
+```php
+define('WP_DEBUG', true);
+define('WP_DEBUG_DISPLAY', false);  // Hide debug bar, errors logged only
+define('WP_DEBUG_LOG', true);
+define('TRACY_EMAIL', 'admin@example.com');  // Error notifications
+```
+
+### Vite Configuration
+
+Environment is automatically detected:
+- Development: `npm run dev` enables HMR and source maps
+- Production: `npm run build` minifies and optimizes assets
+
+## 🎨 Creating Custom Post Types
 
 ### 1. Create Post Type Class
 
@@ -88,20 +204,20 @@ File: `inc/Classes/PostTypes/ProductPostType.php`
 
 ```php
 <?php
-namespace YourTheme\PostTypes;
+namespace MindTree\PostTypes;
 
-use YourTheme\Interfaces\PostTypeInterface;
-use YourTheme\ACF\FieldGroupGenerator;
+use MindTree\Interfaces\PostTypeInterface;
+use MindTree\ACF\FieldGroupGenerator;
 
 class ProductPostType implements PostTypeInterface {
-    
+
     private string $post_type = 'product';
-    
+
     public function __construct() {
         add_action('init', [$this, 'register']);
         add_action('acf/init', [$this, 'registerFields']);
     }
-    
+
     public function register(): void {
         register_post_type($this->post_type, [
             'labels' => [
@@ -111,9 +227,10 @@ class ProductPostType implements PostTypeInterface {
             'public' => true,
             'has_archive' => true,
             'supports' => ['title', 'editor', 'thumbnail'],
+            'show_in_rest' => true,
         ]);
     }
-    
+
     public function registerFields(): void {
         (new FieldGroupGenerator())
             ->key('product_fields')
@@ -137,223 +254,103 @@ File: `inc/Classes/PostTypes/CustomPostTypes.php`
 ```php
 private function register_post_types(): void {
     $this->add_post_type(new PortfolioPostType());
-    $this->add_post_type(new ProductPostType()); // Add this
+    $this->add_post_type(new ProductPostType()); // Add your post type
 }
 ```
 
-**Done!** Your post type is registered with ACF fields.
+## 🎭 Creating Latte Templates
 
-## Using ACF Fields in Templates
+### Basic Template
 
-```php
-// Get field with fallback
-$value = your_theme_get_field('field_name', get_the_ID(), 'Default');
+File: `templates/custom-template.latte`
 
-// Get option field
-$footer_text = your_theme_get_option('footer_text', '© 2024');
+```latte
+{* Extend base layout *}
+{extends 'header.latte'}
 
-// Get image
-echo your_theme_get_image('product_image', get_the_ID(), 'medium');
+{block content}
+    <article class="post">
+        <h1>{the_title()}</h1>
 
-// Get image URL
-$image_url = your_theme_get_image_url('hero_background', get_the_ID(), 'full');
+        {if has_post_thumbnail()}
+            {the_post_thumbnail('large')}
+        {/if}
 
-// Render flexible content
-your_theme_render_flexible_content('content_layout');
+        <div class="content">
+            {the_content()}
+        </div>
+
+        {* ACF fields *}
+        {var $subtitle = get_field('subtitle')}
+        {if $subtitle}
+            <h2 class="subtitle">{$subtitle}</h2>
+        {/if}
+    </article>
+{/block}
 ```
 
-## ACF Field Group Generator
-
-### Available Methods
-
-```php
-$field_group = new FieldGroupGenerator();
-$field_group
-    ->key('unique_key')
-    ->title('Field Group Title')
-    ->for('post_type', 'post')
-    
-    // Add fields
-    ->addTextField('key', 'Label', 50)
-    ->addTextAreaField('key', 'Label')
-    ->addWysiwygField('key', 'Label', 100)
-    ->addNumberField('key', 'Label')
-    ->addImageField('key', 'Label')
-    ->addFileField('key', 'Label', '', 'pdf,doc')
-    ->addDatePicker('key', 'Label')
-    ->addSelectField('key', 'Label', '', ['value' => 'Label'])
-    ->addChoiceField('key', 'Label')  // True/False
-    ->addRelation('key', 'Label', 'post_type')
-    
-    // Configuration
-    ->position('normal')    // normal, side, acf_after_title
-    ->style('seamless')     // default, seamless
-    
-    ->register();
-```
-
-### With Custom Options
-
-```php
-->addTextField('custom_field', 'Field Label', 50, '', [
-    'required' => 1,
-    'placeholder' => 'Enter value...',
-    'maxlength' => 100,
-    'instructions' => 'Help text',
-])
-```
-
-## Creating Flexible Content Blocks
-
-### 1. Add Layout in ACF
-
-Create flexible content field in ACF or use the programmatic approach (see `FlexibleContentLayouts.php`).
-
-### 2. Create Block Template
-
-File: `template-parts/blocks/your-block.php`
+### Using in PHP
 
 ```php
 <?php
-$title = get_sub_field('block_title');
-$content = get_sub_field('block_content');
-?>
-
-<section class="your-block">
-    <div class="container">
-        <?php if ($title) : ?>
-            <h2><?php echo esc_html($title); ?></h2>
-        <?php endif; ?>
-        
-        <?php if ($content) : ?>
-            <div class="content">
-                <?php echo wp_kses_post($content); ?>
-            </div>
-        <?php endif; ?>
-    </div>
-</section>
+// In your template file (e.g., page-custom.php)
+latte_render('custom-template', [
+    'custom_var' => 'value',
+]);
 ```
 
-### 3. Use in Page Template
+## 🔍 Tracy Debug Panels
 
-The `page.php` template automatically loads flexible content via `template-parts/content-layout.php`.
+When `WP_DEBUG` and `WP_DEBUG_DISPLAY` are enabled, Tracy shows:
 
-## Customization
+1. **WordPress Info** - Version, theme, plugins, memory usage
+2. **Database Queries** - All queries with execution time (requires `SAVEQUERIES`)
+3. **Latte Templates** - Rendered templates with timing and size
+4. **Hooks** - Registered WordPress hooks and callbacks
 
-### Change Theme Name
+## 📦 Built-in Post Types
 
-1. Update `style.css` header
-2. Replace `YourTheme` namespace in all PHP files
-3. Update `your-theme` text domain
-4. Replace function prefixes `your_theme_`
+- **Portfolio** - Project showcase with client info and details
+- **Team Members** - Staff directory with contact and social links
 
-### Add Custom Helper Function
+## 🔒 Security Features
 
-File: `inc/helpers.php`
+- XSS protection and sanitization
+- CSRF protection for forms
+- SQL injection prevention
+- File upload restrictions
+- REST API hardening
+- Admin security enhancements
 
-```php
-function your_theme_custom_function() {
-    // Your code here
-}
-```
+## 🧪 Troubleshooting
 
-### Enqueue Custom Assets
+### Latte Template Not Found
+- Verify file exists in `templates/` directory
+- Check file has `.latte` extension
+- Clear Latte cache: `latte_clear_cache()`
 
-File: `inc/Classes/Assets.php`
-
-```php
-public function enqueue_frontend_assets() {
-    // Add your CSS/JS here
-}
-```
-
-## Built-in Features
-
-### Post Types
-- Portfolio (with client info, project details)
-- Team Members (with contact info, social links)
-
-### ACF Integration
-- Field Group Generator with fluent interface
-- ACF Helpers class with static utility methods
-- Flexible content loader
-- ACF JSON sync for version control
-
-### Template System
-- Modular template parts
-- Flexible content block system
-- Reusable components
-
-### JavaScript Features
-- Mobile menu toggle
-- Smooth scroll
-- Sticky header
-- Lazy loading
-- Form validation
-- Back to top button
-
-## Development
-
-### Enable Debug Mode
-
-File: `wp-config.php`
-
-```php
-define('WP_DEBUG', true);
-define('WP_DEBUG_LOG', true);
-define('WP_DEBUG_DISPLAY', false);
-```
-
-### ACF JSON Sync
-
-ACF field groups are automatically saved to `acf-json/` directory for version control.
-
-To sync: **Custom Fields → Sync Available**
-
-### Cache Clearing
-
-- **Permalinks:** Settings → Permalinks → Save
-- **Browser:** Ctrl+F5 (Windows) or Cmd+Shift+R (Mac)
-- **Clear plugin caches** if using caching plugins
-
-## Troubleshooting
+### Tracy Bar Not Showing
+- Verify `WP_DEBUG` and `WP_DEBUG_DISPLAY` are both `true`
+- Check Composer dependencies are installed
+- Clear browser cache
 
 ### Post Type 404 Errors
-**Solution:** Flush permalinks at Settings → Permalinks → Save Changes
+- Go to **Settings → Permalinks** and click **Save Changes**
+- Verify post type registration in `CustomPostTypes.php`
 
-### ACF Fields Not Showing
-**Check:**
-- ACF plugin is active
-- Field group location rules are correct
-- Field names match in template
+### Assets Not Loading
+- Run `npm run build` for production
+- Verify `dist/` directory exists
+- Check `vite.config.js` settings
 
-### Block Template Not Loading
-**Check:**
-- File exists in `template-parts/blocks/`
-- File naming: `hero_section` → `hero-section.php`
-- Enable WP_DEBUG to see error messages
+## 📄 License
 
-## Best Practices
+This theme is proprietary software. All rights reserved.
 
-✅ Use helper functions for ACF fields  
-✅ Always escape output (`esc_html()`, `esc_url()`)  
-✅ Sanitize user input  
-✅ Prefix all functions and classes  
-✅ Use child themes for client customizations  
-✅ Keep ACF blocks simple and focused  
-✅ Version control `acf-json/` files  
-✅ Test without plugins active
+## 🤝 Support
 
-## Support
-
-- [WordPress Developer Handbook](https://developer.wordpress.org/)
-- [ACF Documentation](https://www.advancedcustomfields.com/resources/)
-- [PHP-FIG PSR-4](https://www.php-fig.org/psr/psr-4/)
-
-## License
-
-This theme is licensed under the GPL v2 or later.
+For detailed information on specific features, please refer to the documentation files in the [docs/](docs/) folder.
 
 ---
 
-**Ready to build?** Start by creating your first custom post type! 🚀
+**Built with ❤️ using modern WordPress development practices**
