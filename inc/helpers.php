@@ -303,3 +303,48 @@ function latte_get_template_part($slug, $name = null, $args = []) {
 	$template = $name ? "{$slug}-{$name}" : $slug;
 	latte_render($template, $args);
 }
+
+/**
+ * Tracy debugging helpers
+ */
+
+/**
+ * Dump a variable using Tracy
+ *
+ * @param mixed $var Variable to dump
+ * @param bool $return Whether to return the output
+ * @return string|void
+ */
+function td($var, $return = false) {
+	return \MindTree\Debug\TracyDebugger::dump($var, $return);
+}
+
+/**
+ * Dump variable to Tracy bar
+ *
+ * @param mixed $var Variable to dump
+ * @param string $title Optional title
+ */
+function tbd($var, $title = null) {
+	\MindTree\Debug\TracyDebugger::barDump($var, $title);
+}
+
+/**
+ * Log a message using Tracy
+ *
+ * @param mixed $message Message to log
+ * @param string $priority Priority level
+ */
+function tlog($message, $priority = 'info') {
+	\MindTree\Debug\TracyDebugger::log($message, $priority);
+}
+
+/**
+ * Start/measure a timer using Tracy
+ *
+ * @param string $name Timer name
+ * @return float Elapsed time
+ */
+function ttimer($name = null) {
+	return \MindTree\Debug\TracyDebugger::timer($name);
+}

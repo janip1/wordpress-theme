@@ -49,6 +49,11 @@ class Theme {
 	 * Initialize theme classes
 	 */
 	private function init_classes() {
+		// Tracy Debugger (only in debug mode)
+		if (WP_DEBUG) {
+			Debug\TracyDebugger::get_instance();
+		}
+
 		// Core theme setup
 		Setup::get_instance();
 

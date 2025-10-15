@@ -45,6 +45,12 @@ class LatteEngine {
 	private $templates_dir;
 
 	/**
+	 * Rendered templates log
+	 * @var array
+	 */
+	private static $rendered_templates = [];
+
+	/**
 	 * Get singleton instance
 	 *
 	 * @return LatteEngine
@@ -54,6 +60,15 @@ class LatteEngine {
 			self::$instance = new self();
 		}
 		return self::$instance;
+	}
+
+	/**
+	 * Get rendered templates log
+	 *
+	 * @return array
+	 */
+	public static function get_rendered_templates() {
+		return self::$rendered_templates;
 	}
 
 	/**
@@ -283,12 +298,30 @@ class LatteEngine {
 			'site_description' => get_bloginfo('description'),
 		], $params);
 
+		// Log template rendering (for Tracy debugger)
+		$start_time = microtime(true);
+
 		// Render the template
 		if ($return) {
-			return $this->latte->renderToString($template_path, $params);
+			$result = $this->latte->renderToString($template_path, $params);
 		} else {
+			ob_start();
 			$this->latte->render($template_path, $params);
+			$result = ob_get_clean();
+			echo $result;
 		}
+
+		// Record rendered template
+		$render_time = microtime(true) - $start_time;
+		self::$rendered_templates[] = [
+			'template' => $template,
+			'path' => str_replace(get_template_directory(), '', $template_path),
+			'time' => $render_time,
+			'params' => array_keys($params),
+			'size' => strlen($result ?? ''),
+		];
+
+		return $return ? $result : null;
 	}
 
 	/**
