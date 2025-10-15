@@ -1,0 +1,33 @@
+.text-block {
+	padding: 60px 0;
+
+	&.width-narrow .text-block-inner {
+		max-width: 600px;
+	}
+
+	&.width-full .text-block-inner {
+		max-width: 100%;
+	}
+
+	&.text-align-center {
+		text-align: center;
+	}
+
+	&.text-align-right {
+		text-align: right;
+	}
+}
+
+.text-block-inner {
+	max-width: 800px;
+	margin: 0 auto;
+}
+
+.text-block-title {
+	margin-bottom: 20px;
+}
+
+.text-block-content {
+	font-size: 1.1rem;
+	line-height: 1.8;
+}

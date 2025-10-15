@@ -1,0 +1,80 @@
+.cta-block {
+	position: relative;
+	padding: 100px 0;
+	text-align: center;
+	background-color: #f8f9fa;
+
+	&.has-background {
+		background-size: cover;
+		background-position: center;
+		color: #fff;
+
+		.cta-overlay {
+			display: block;
+		}
+	}
+}
+
+.cta-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.5);
+	z-index: 1;
+}
+
+.cta-content {
+	position: relative;
+	z-index: 2;
+	max-width: 700px;
+	margin: 0 auto;
+}
+
+.cta-title {
+	font-size: 2.5rem;
+	margin-bottom: 20px;
+}
+
+.cta-description {
+	font-size: 1.25rem;
+	margin-bottom: 30px;
+	opacity: 0.9;
+}
+
+.cta-button {
+	display: inline-block;
+	padding: 15px 40px;
+	font-size: 1.125rem;
+	text-decoration: none;
+	border-radius: 4px;
+	transition: all 0.3s ease;
+}
+
+.button-primary {
+	background: #0073aa;
+	color: #fff;
+
+	&:hover {
+		background: #005177;
+	}
+}
+
+.button-secondary {
+	background: #6c757d;
+	color: #fff;
+
+	&:hover {
+		background: #545b62;
+	}
+}
+
+.button-success {
+	background: #28a745;
+	color: #fff;
+
+	&:hover {
+		background: #218838;
+	}
+}
